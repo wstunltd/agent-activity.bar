@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "hooks": {
+    "userPromptSubmitted": [{ "type": "command", "bash": "agent-activity start copilot", "timeoutSec": 5 }],
+    "postToolUse":         [{ "type": "command", "bash": "agent-activity start copilot", "timeoutSec": 5 }],
+    "agentStop":           [{ "type": "command", "bash": "agent-activity stop copilot", "timeoutSec": 5 }],
+    "sessionEnd":          [{ "type": "command", "bash": "agent-activity stop copilot", "timeoutSec": 5 }]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "agent-activity start grok", "timeout": 5 }] }],
+    "PostToolUse":      [{ "hooks": [{ "type": "command", "command": "agent-activity start grok", "timeout": 5 }] }],
+    "Stop":             [{ "hooks": [{ "type": "command", "command": "agent-activity stop grok",  "timeout": 5 }] }]
+  }
+}

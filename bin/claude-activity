@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Compat shim used by Claude Code-format hooks and the OpenCode plugin:
+#   claude-activity start|stop [Label]
+# Devin and Cursor also read Claude Code's hooks, so detect them by environment.
+case "${2:-}" in
+  OpenCode) a=opencode ;;
+  *) if [ -n "$DEVIN_PROJECT_DIR" ]; then a=devin
+     elif [ -n "$CURSOR_PROJECT_DIR" ]; then a=cursor
+     elif [ -n "$GROK_SESSION_ID" ]; then a=grok
+     else a=claude; fi ;;
+esac
+exec agent-activity "$1" "$a"

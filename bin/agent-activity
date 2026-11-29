@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# agent-activity start|stop <agent-id>
+# One flag file per agent in /run/user/UID/agent-working/; the Omarchy bar widget
+# shows an animated icon for each fresh flag (a flag older than 180s is ignored).
+d=/run/user/$(id -u)/agent-working
+root=$(dirname "$(dirname "$(readlink -f "$0")")")
+a=${2:-claude}
+case "$a" in
+  claude) label="Claude Code" ;; opencode) label="OpenCode" ;; codex) label="Codex" ;;
+  cursor) label="Cursor" ;; copilot) label="Copilot" ;; qwen) label="Qwen Code" ;;
+  devin) label="Devin" ;; pi) label="Pi" ;; kimi) label="Kimi" ;; grok) label="Grok" ;; *) label="$a" ;;
+esac
+case "$1" in
+  start) mkdir -p "$d"; : > "$d/$a" ;;
+  stop)
+    [ -e "$d/$a" ] || exit 0   # already stopped: no duplicate notification
+    rm -f "$d/$a"
+    notify-send -t 3000 -i "$root/icons/claude.svg" "$label" "Finished" 2>/dev/null ;;
+esac
+exit 0

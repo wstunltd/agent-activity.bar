@@ -1,0 +1,12 @@
+# Append to ~/.kimi-code/config.toml (created by Kimi on first run).
+[[hooks]]
+event = "UserPromptSubmit"
+command = "agent-activity start kimi"
+
+[[hooks]]
+event = "PostToolUse"
+command = "agent-activity start kimi"
+
+[[hooks]]
+event = "Stop"
+command = "agent-activity stop kimi"
